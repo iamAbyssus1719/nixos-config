@@ -1,0 +1,13 @@
+singleton Theme 1.0 Theme.qml
+Section 1.0 Section.qml
+Clock 1.0 Clock.qml
+Weather 1.0 Weather.qml
+Todo 1.0 Todo.qml
+Agenda 1.0 Agenda.qml
+SystemStats 1.0 SystemStats.qml
+StatRow 1.0 StatRow.qml
+NowPlaying 1.0 NowPlaying.qml
+Ctl 1.0 Ctl.qml
+Github 1.0 Github.qml
+Lyrics 1.0 Lyrics.qml
+singleton Beat 1.0 Beat.qml

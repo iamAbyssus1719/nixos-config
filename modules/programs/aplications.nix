@@ -7,5 +7,11 @@
     pavucontrol
     nautilus
     dbeaver-bin
+    hyprpicker
+    distrobox
+    podman
+    arduino-ide 
+    cava
+    inter
   ];
 }

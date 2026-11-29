@@ -11,7 +11,7 @@ local mainMod = "SUPER"
 ------------------------------------------------------------
 -- Monitors
 ------------------------------------------------------------
-local offset = 271
+local offset = 115
 
 hl.monitor({ output = "DP-2",     mode = "1920x1080@144", position = "0x0",                      scale = 1, transform = 1 })
 hl.monitor({ output = "HDMI-A-1", mode = "1920x1080@144", position = "1080x" .. offset,          scale = 1 })
@@ -33,9 +33,8 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("swww-daemon")
     hl.exec_cmd("noctalia")
     hl.exec_cmd("~/.config/hypr/portals.sh")
-    hl.exec_cmd("sleep 4 && quickshell -p /home/abyssus1719/.config/quickshell/Reloj/shell.qml")
     hl.exec_cmd("quickshell -c Menu")
-    -- hl.exec_cmd("sleep 4 && quickshell -p /home/abyssus1719/.config/quickshell/dock/shell.qml")
+    hl.exec_cmd("sleep 4 && quickshell -p /home/abyssus1719/.config/quickshell/desktop")
 
 end)
 

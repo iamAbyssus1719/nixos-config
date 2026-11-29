@@ -1,0 +1,4 @@
+# hora|título|cuándo
+09:00|Clase|Hoy
+14:00|Revisión de proyecto|Hoy
+10:00|Entrega|Mañana

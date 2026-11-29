@@ -7,7 +7,9 @@
     (google-fonts.override {
       fonts = [
         "ShipporiMincho"
-        "ShipporiMinchoB1" # Opcional: variante con esquinas redondeadas
+        "ShipporiMinchoB1"
+	"Nunito"
+	"Inter"
       ];
     })
   ];

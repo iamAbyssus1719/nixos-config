@@ -1,0 +1,4 @@
+[x] Revisar correos
+[ ] Terminar la práctica de la semana
+[ ] Actualizar el repositorio
+[ ] Preparar lo de mañana
