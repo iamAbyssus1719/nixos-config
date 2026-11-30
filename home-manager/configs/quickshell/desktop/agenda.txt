@@ -1,4 +1,7 @@
 # hora|título|cuándo
-09:00|Clase|Hoy
-14:00|Revisión de proyecto|Hoy
-10:00|Entrega|Mañana
+04:00|Sumergirme en mi propia miseria|Hoy
+04:30|Contemplar el abismo|Hoy
+05:00|Solucionar la hambruna mundial sin decírselo a nadie.|Hoy
+05:30|Danza y ejercicio|Hoy
+06:30|Cena conmigo|Hoy
+07:00|Luchar con el odio que me tengo|Hoy

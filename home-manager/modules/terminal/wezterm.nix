@@ -6,7 +6,7 @@
     local wezterm = require("wezterm")
 
     local gruvbox_colors = {
-        background = "#1d2021",
+        background = "#282828",
         foreground = "#ebdbb2",
         cursor_bg = "#928374",
         cursor_fg = "#1d2021",

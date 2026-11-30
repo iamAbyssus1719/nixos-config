@@ -1,4 +1,8 @@
-[x] Revisar correos
-[ ] Terminar la práctica de la semana
-[ ] Actualizar el repositorio
-[ ] Preparar lo de mañana
+[x] Pasar Enrutamiento
+[x] Participar en el concurso de robots
+[x] Crear el repositorio del proyecto
+[ ] Pasar Programacion Web
+[ ] Primer merge (Login) 
+[ ] Segundo merge (Profesor)
+[ ] Tercer merge (Alumnos)
+

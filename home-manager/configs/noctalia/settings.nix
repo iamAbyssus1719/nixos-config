@@ -1,46 +1,104 @@
-
 {
   bar = {
     default = {
-      capsule_group = [];
-      center = [ "clock" "date" ];
+      position = "left";
+      thickness = 52; # más ancha para dejar aire alrededor de los bloques
+      margin_ends = 0; # alto completo
+      margin_edge = 0; # pegada al borde, no flotante
+      reserve_space = true;
 
-      end = [
-        "volume"
-        "spacer_4"
-        "battery"
-        "spacer_8"
-        "brightness"
-        "spacer_2"
-        "bluetooth"
-        "spacer_5"
-        "network"
-        "spacer_6"
-        "clipboard"
-        "spacer_9"
-      ];
-
-      font_family = "Inconsolata ExtraBold";
-      margin_ends = 300;
-
+      # Esquinas del lado interior (derecha) cóncavas: el efecto de Noctalia
+      # que evita el look cuadrado. Las del borde de pantalla quedan rectas.
       radius = 0;
-      radius_bottom_left = 80;
-      radius_bottom_right = 80;
-      radius_top_left = 80;
-      radius_top_right = 67;
+      radius_top_left = 0;
+      radius_bottom_left = 0;
+      radius_top_right = 28;
+      radius_bottom_right = 28;
 
+      background_opacity = 1.0;
+      border_width = 0.0; # sin borde
       shadow = false;
 
+      padding = 10;
+      widget_spacing = 10;
+      font_family = "Inconsolata ExtraBold";
+
+      # Sin pastilla por widget: los bloques los forman los capsule_group
+      capsule = false;
+      capsule_thickness = 0.8; # bloques = 80% del ancho de la barra (sube/baja para más/menos margen)
+
       start = [
-        "spacer_3"
-        "session"
-        "spacer_7"
-        "button"
-        "bar"
-        "launcher"
+        "control-center"
+        "group:g_misc"
+        "group:g_sys"
       ];
 
-      thickness = 40;
+      center = [ "group:g_time" ];
+
+      end = [
+        "group:g_extra"
+        "group:g_tools"
+        "group:g_status"
+        "notifications"
+        "session"
+      ];
+
+      capsule_group = [
+        # Tema claro/oscuro y distribución del teclado
+        {
+          id = "g_misc";
+          members = [ "theme_mode" "keyboard_layout" ];
+          fill = "surface_variant";
+          padding = 6.0;
+          radius = 12.0;
+          widget_spacing = 8;
+        }
+        # Monitor del sistema: CPU, temperatura, RAM y disco
+        {
+          id = "g_sys";
+          members = [ "sys_cpu" "sys_temp" "sys_ram" "sys_disk" ];
+          fill = "surface_variant";
+          padding = 6.0;
+          radius = 12.0;
+          widget_spacing = 8;
+        }
+        # Hora y fecha en un solo bloque
+        {
+          id = "g_time";
+          members = [ "clock" "date" ];
+          fill = "surface_variant";
+          padding = 6.0;
+          radius = 12.0;
+          widget_spacing = 6;
+        }
+        # Extras: clima, luz nocturna y perfil de energía
+        {
+          id = "g_extra";
+          members = [ "weather" "nightlight" "power_profile" ];
+          fill = "surface_variant";
+          padding = 6.0;
+          radius = 12.0;
+          widget_spacing = 8;
+        }
+        # Herramientas rápidas
+        {
+          id = "g_tools";
+          members = [ "color_picker" "cat" ];
+          fill = "surface_variant";
+          padding = 6.0;
+          radius = 12.0;
+          widget_spacing = 8;
+        }
+        # Estado: red, bluetooth, volumen, brillo y batería
+        {
+          id = "g_status";
+          members = [ "network" "bluetooth" "volume" "brightness" "battery" ];
+          fill = "surface_variant";
+          padding = 6.0;
+          radius = 12.0;
+          widget_spacing = 8;
+        }
+      ];
     };
   };
 
@@ -676,6 +734,7 @@
     enabled = [
       "frai3mega/battery-graph"
       "yocraft/desktop-launcher"
+      "dotnetrob/cat"
     ];
   };
 
@@ -708,6 +767,7 @@
   theme = {
     builtin = "Gruvbox";
     community_palette = "Gruvbox Material Medium";
+    mode = "dark"; # "light" para la variante clara
     shell_mode = "follow";
     source = "community";
   };
@@ -787,9 +847,15 @@
       icon_color = "on_surface_variant";
     };
 
+    cat = {
+      type = "dotnetrob/cat:cat";
+    };
+
     "control-center" = {
-      color = "#83A598";
-      icon_color = "#83A598";
+      color = "#FE8019";
+      glyph = "moon-stars";
+      icon_color = "#FE8019";
+      scale = 1.25;
     };
 
     cpu = {
@@ -816,10 +882,48 @@
       scale = 1.3;
     };
 
+    notifications = {
+      capsule = true;
+      capsule_fill = "surface_variant";
+      capsule_padding = 2;
+      capsule_radius = 12.0;
+      color = "#FABD2F";
+      icon_color = "#FABD2F";
+    };
+
+    theme_mode = {
+      color = "#FABD2F";
+      icon_color = "#FABD2F";
+    };
+
+    keyboard_layout = {
+      color = "#8EC07C";
+      icon_color = "#8EC07C";
+    };
+
+    nightlight = {
+      color = "#D3869B";
+      icon_color = "#D3869B";
+    };
+
+    power_profile = {
+      color = "#8EC07C";
+      icon_color = "#8EC07C";
+    };
+
+    weather = {
+      color = "#FE8019";
+      icon_color = "#FE8019";
+    };
+
     session = {
-      color = "#7A9A6A";
-      glyph = "powersaver";
-      icon_color = "#7A9A6A";
+      capsule = true;
+      capsule_fill = "surface_variant";
+      capsule_padding = 2;
+      capsule_radius = 12.0;
+      color = "#FB4934";
+      glyph = "power";
+      icon_color = "#FB4934";
       scale = 1.2;
     };
 
@@ -853,6 +957,57 @@
 
     spacer_9 = {
       type = "spacer";
+    };
+
+    sys_cpu = {
+      type = "sysmon";
+      stat = "cpu_usage";
+      visualization = "gauge";
+      label_show_units = false;
+      color = "#83A598";
+      icon_color = "#83A598";
+    };
+
+    sys_temp = {
+      type = "sysmon";
+      stat = "cpu_temp";
+      visualization = "none";
+      color = "#FE8019";
+      icon_color = "#FE8019";
+    };
+
+    sys_ram = {
+      type = "sysmon";
+      stat = "ram_pct";
+      visualization = "gauge";
+      label_show_units = false;
+      color = "#B8BB26";
+      icon_color = "#B8BB26";
+    };
+
+    sys_disk = {
+      type = "sysmon";
+      stat = "disk_used_pct";
+      path = "/";
+      visualization = "gauge";
+      label_show_units = false;
+      color = "#D3869B";
+      icon_color = "#D3869B";
+    };
+
+    screenshot = {
+      color = "#83A598";
+      icon_color = "#83A598";
+    };
+
+    color_picker = {
+      color = "#D3869B";
+      icon_color = "#D3869B";
+    };
+
+    caffeine = {
+      color = "#FABD2F";
+      icon_color = "#FABD2F";
     };
 
     sysmon = {
@@ -1016,9 +1171,10 @@
     workspaces = {
       active_pill_size = 3.0;
       empty_color = "on_surface_variant";
+      focused_output_only = true; # solo resalta el workspace de la pantalla donde está el cursor/foco
       pill_scale = 0.7;
       scale = 0.8;
-      show_all_outputs = true;
+      show_all_outputs = true; # muestra los workspaces de todos los monitores
       show_labels = false;
     };
   };

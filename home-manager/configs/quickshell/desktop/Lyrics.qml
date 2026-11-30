@@ -52,8 +52,36 @@ ColumnLayout {
     }
 
     function finish(l) {
+        console.log("[letra]", fetchKey, "->", l.length, "líneas");
         cache[fetchKey] = l;
         if (fetchKey === trackKey) lines = l;
+    }
+
+    // Quita "(feat. ...)", "[Live]", "- Remastered", etc. para buscar mejor
+    function cleanTitle(t) {
+        return t.replace(/\s*[\(\[][^\)\]]*[\)\]]/g, "")
+                .replace(/\s+-\s+(remaster|live|radio|single|deluxe|acoustic|version|mono|stereo).*$/i, "")
+                .trim();
+    }
+    function mainArtist(a) { return a.split(/,|&|;| feat\.| ft\./i)[0].trim(); }
+
+    // Elige el resultado con letra sincronizada y duración más cercana
+    function pick(arr) {
+        const ok = arr.filter(x => x.syncedLyrics);
+        if (ok.length === 0) return [];
+        const len = player ? player.length : 0;
+        if (len > 0) ok.sort((a, b) => Math.abs(a.duration - len) - Math.abs(b.duration - len));
+        return parseLrc(ok[0].syncedLyrics);
+    }
+
+    // Comando curl; omite los parámetros vacíos
+    function lrclib(path, params) {
+        const c = ["curl", "-sfG", "--max-time", "10", "-A", "quickshell-desktop"];
+        for (const k in params) {
+            if (params[k] !== "" && params[k] !== "0") c.push("--data-urlencode", k + "=" + params[k]);
+        }
+        c.push("https://lrclib.net/api/" + path);
+        return c;
     }
 
     onTrackKeyChanged: { lines = []; debounce.restart(); }
@@ -74,46 +102,55 @@ ColumnLayout {
         }
     }
 
-    // 1) Búsqueda exacta por artista + título + duración
+    readonly property string rawTitle: player ? player.trackTitle : ""
+    readonly property string rawArtist: player ? player.trackArtist : ""
+
+    // 1) Coincidencia exacta: artista + título + duración
     Process {
         id: getter
-        command: ["curl", "-sfG", "--max-time", "10", "-A", "quickshell-desktop",
-                  "--data-urlencode", "artist_name=" + (root.player ? root.player.trackArtist : ""),
-                  "--data-urlencode", "track_name=" + (root.player ? root.player.trackTitle : ""),
-                  "--data-urlencode", "duration=" + Math.round(root.player ? root.player.length : 0),
-                  "https://lrclib.net/api/get"]
+        command: root.lrclib("get", {
+            artist_name: root.rawArtist,
+            track_name: root.rawTitle,
+            duration: String(Math.round(root.player ? root.player.length : 0))
+        })
         stdout: StdioCollector {
             onStreamFinished: {
                 let l = [];
                 try { l = root.parseLrc(JSON.parse(text).syncedLyrics || ""); } catch (e) {}
-                if (l.length > 0) root.finish(l); else searcher.running = true;
+                if (l.length > 0) root.finish(l); else searchFields.running = true;
             }
         }
     }
 
-    // 2) Si no hay coincidencia exacta, búsqueda libre
+    // 2) Búsqueda por campos con título y artista limpios
     Process {
-        id: searcher
-        command: ["curl", "-sfG", "--max-time", "10", "-A", "quickshell-desktop",
-                  "--data-urlencode", "q=" + root.trackKey.replace(" | ", " "),
-                  "https://lrclib.net/api/search"]
+        id: searchFields
+        command: root.lrclib("search", {
+            track_name: root.cleanTitle(root.rawTitle),
+            artist_name: root.mainArtist(root.rawArtist)
+        })
         stdout: StdioCollector {
             onStreamFinished: {
                 let l = [];
-                try {
-                    const hit = JSON.parse(text).find(x => x.syncedLyrics);
-                    if (hit) l = root.parseLrc(hit.syncedLyrics);
-                } catch (e) {}
-                root.finish(l);
+                try { l = root.pick(JSON.parse(text)); } catch (e) {}
+                if (l.length > 0) root.finish(l); else searchFree.running = true;
             }
         }
     }
 
-    // Solo escucha el audio mientras la letra está visible y suena música.
-    Binding {
-        target: Beat
-        property: "active"
-        value: root.visible && root.player !== null && root.player.isPlaying
+    // 3) Búsqueda libre
+    Process {
+        id: searchFree
+        command: root.lrclib("search", {
+            q: (root.cleanTitle(root.rawTitle) + " " + root.mainArtist(root.rawArtist)).trim()
+        })
+        stdout: StdioCollector {
+            onStreamFinished: {
+                let l = [];
+                try { l = root.pick(JSON.parse(text)); } catch (e) {}
+                root.finish(l);
+            }
+        }
     }
 
     // La posición de Mpris hay que empujarla a mano.
@@ -164,14 +201,6 @@ ColumnLayout {
                     font.weight: Font.DemiBold
                     transformOrigin: Item.Left
 
-                    // Pulso con los graves: solo la línea actual late
-                    readonly property real beat: cur ? 1 + Beat.level * Theme.beatStrength : 1
-                    transform: Scale {
-                        origin.x: 0
-                        origin.y: line.height / 2
-                        xScale: line.beat
-                        yScale: line.beat
-                    }
 
                     scale: cur ? 1.0 : Math.round(Theme.px(18) * 0.76) / Theme.px(18)
                     opacity: cur ? 1.0
