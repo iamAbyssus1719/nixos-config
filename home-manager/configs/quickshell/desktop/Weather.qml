@@ -3,9 +3,12 @@ import QtQuick.Layouts
 import Quickshell
 import Quickshell.Io
 
-Section {
+Card {
     id: root
     title: "Clima"
+    glyph: "sun"
+    tint: Theme.yellow
+    pill: Theme.weatherCity.split(",")[0]
 
     property string temp: "--"
     property string desc: ""
@@ -52,7 +55,7 @@ Section {
             text: root.temp + "°"
             color: Theme.accent
             renderType: Text.NativeRendering; font.family: Theme.fontDisplay
-            font.pixelSize: Theme.px(54)
+            font.pixelSize: Theme.px(62)
             font.weight: Font.Black
         }
         ColumnLayout {
@@ -64,8 +67,8 @@ Section {
                 elide: Text.ElideRight
                 color: Theme.text
                 renderType: Text.NativeRendering; font.family: Theme.fontUi
-                font.pixelSize: Theme.px(13)
-                font.weight: Font.DemiBold
+                font.pixelSize: Theme.px(14)
+                font.weight: Font.ExtraBold
             }
             Text {
                 Layout.fillWidth: true
@@ -74,29 +77,36 @@ Section {
                 color: Theme.textDim
                 renderType: Text.NativeRendering; font.family: Theme.fontUi
                 font.pixelSize: Theme.px(11)
+                font.weight: Font.DemiBold
             }
         }
     }
 
     RowLayout {
-        spacing: 22 * Theme.u
+        Layout.fillWidth: true
+        spacing: 8 * Theme.u
         Repeater {
             model: root.days
-            delegate: ColumnLayout {
+            delegate: Rectangle {
                 required property var modelData
-                spacing: 0
+                Layout.fillWidth: true
+                Layout.preferredWidth: 1
+                Layout.preferredHeight: 32 * Theme.u
+                radius: height / 2
+                color: Theme.chip
                 Text {
+                    anchors { left: parent.left; leftMargin: 14 * Theme.u; verticalCenter: parent.verticalCenter }
                     text: modelData.label
                     color: Theme.textDim
                     renderType: Text.NativeRendering; font.family: Theme.fontUi
-                    font.pixelSize: Theme.px(10)
+                    font.pixelSize: Theme.px(11); font.weight: Font.Bold
                 }
                 Text {
+                    anchors { right: parent.right; rightMargin: 14 * Theme.u; verticalCenter: parent.verticalCenter }
                     text: modelData.max + "°"
                     color: Theme.text
                     renderType: Text.NativeRendering; font.family: Theme.fontUi
-                    font.pixelSize: Theme.px(13)
-                    font.weight: Font.Bold
+                    font.pixelSize: Theme.px(13); font.weight: Font.Black
                 }
             }
         }

@@ -1,12 +1,22 @@
 singleton Theme 1.0 Theme.qml
-Section 1.0 Section.qml
+Card 1.0 Card.qml
+Chip 1.0 Chip.qml
+WaveBar 1.0 WaveBar.qml
+MediaBtn 1.0 MediaBtn.qml
 Clock 1.0 Clock.qml
 Weather 1.0 Weather.qml
-Todo 1.0 Todo.qml
-Agenda 1.0 Agenda.qml
+Sky 1.0 Sky.qml
+Quote 1.0 Quote.qml
 SystemStats 1.0 SystemStats.qml
 StatRow 1.0 StatRow.qml
 NowPlaying 1.0 NowPlaying.qml
-Ctl 1.0 Ctl.qml
 Github 1.0 Github.qml
 Lyrics 1.0 Lyrics.qml
+Calendar 1.0 Calendar.qml
+Procesos 1.0 Procesos.qml
+Tareas 1.0 Tareas.qml
+Mundo 1.0 Mundo.qml
+LayoutSingle 1.0 LayoutSingle.qml
+LayoutCenter 1.0 LayoutCenter.qml
+LayoutVertical 1.0 LayoutVertical.qml
+LayoutLaptop 1.0 LayoutLaptop.qml

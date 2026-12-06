@@ -3,14 +3,22 @@ import QtQuick.Layouts
 import Quickshell
 import Quickshell.Wayland
 
+// Estilo One UI + Gruvbox sobre wave.png (ola retro, círculo centrado).
+// Reparto por monitor (ver Theme.qml para los prefijos de nombre):
+//  - Un solo monitor  -> LayoutSingle:   clima, GitHub, frase, hora | sistema, música
+//  - HDMI (centro)    -> LayoutCenter:   clima, frase, hora | calendario, música
+//  - DP (vertical)    -> LayoutVertical: sistema, procesos, cielo
+//  - eDP (laptop)     -> LayoutLaptop:   GitHub, tareas, reloj mundial
+// Si falta un monitor secundario, sus widgets pasan al otro secundario.
 ShellRoot {
     Variants {
         model: Quickshell.screens
 
         PanelWindow {
+            id: win
             required property var modelData
             screen: modelData
-            visible: Theme.screenName === "" || modelData.name === Theme.screenName
+            readonly property string role: Theme.roleOf(modelData.name)
 
             color: "transparent"
             exclusionMode: ExclusionMode.Ignore
@@ -19,42 +27,17 @@ ShellRoot {
             WlrLayershell.namespace: "desktop-widgets"
             anchors { top: true; bottom: true; left: true; right: true }
 
-            // Centro: fecha + hora
-            Clock {
-                anchors.horizontalCenter: parent.horizontalCenter
-                anchors.top: parent.top
-                anchors.topMargin: 15 * Theme.u
-            }
+            Component { id: single;   LayoutSingle {} }
+            Component { id: center;   LayoutCenter {} }
+            Component { id: vertical; LayoutVertical {} }
+            Component { id: laptop;   LayoutLaptop {} }
 
-            // Izquierda: clima, pendientes, música
-            ColumnLayout {
-                anchors { left: parent.left; top: parent.top; bottom: parent.bottom
-                          leftMargin: 64 * Theme.u; topMargin: 56 * Theme.u; bottomMargin: 56 * Theme.u }
-                width: 340 * Theme.u
-                spacing: 52 * Theme.u
-
-                Weather { Layout.fillWidth: true }
-                Todo { Layout.fillWidth: true }
-                Item { Layout.fillHeight: true }
-                ColumnLayout {
-                    Layout.fillWidth: true
-                    spacing: 14 * Theme.u
-                    Lyrics { Layout.fillWidth: true }
-                    NowPlaying { Layout.fillWidth: true }
-                }
-            }
-
-            // Derecha: agenda, sistema, GitHub
-            ColumnLayout {
-                anchors { right: parent.right; top: parent.top; bottom: parent.bottom
-                          rightMargin: 64 * Theme.u; topMargin: 56 * Theme.u; bottomMargin: 56 * Theme.u }
-                width: 380 * Theme.u
-                spacing: 56 * Theme.u
-
-                Agenda { Layout.fillWidth: true }
-                SystemStats { Layout.fillWidth: true }
-                Item { Layout.fillHeight: true }
-                Github { Layout.fillWidth: true }
+            Loader {
+                anchors.fill: parent
+                sourceComponent: win.role === "single" ? single
+                               : win.role === "center" ? center
+                               : win.role === "vertical" ? vertical
+                               : laptop
             }
         }
     }

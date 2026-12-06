@@ -10,8 +10,21 @@
     hyprpicker
     distrobox
     podman
-    arduino-ide 
+    arduino-ide
     cava
     inter
+    papirus-folders
   ];
+
+  programs.nix-ld = {
+    enable = true;
+    libraries = with pkgs; [
+      stdenv.cc.cc.lib
+      zlib
+      openssl
+      curl
+      icu
+      libgcc
+    ];
+  };
 }

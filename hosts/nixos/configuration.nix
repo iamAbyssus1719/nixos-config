@@ -28,7 +28,7 @@
     ../../modules/programs/obs.nix
     ../../modules/programs/nautilus.nix
     ../../modules/programs/razer.nix
-  ];
+  ]; 
 
   # Bootloader
   boot.loader.systemd-boot.enable = true;
@@ -54,6 +54,15 @@
 
   services.power-profiles-daemon.enable = true;
   services.upower.enable = true;
+
+  nix.settings.experimental-features = [
+  "nix-command"
+  "flakes"
+  ];
+
+  # Virtualbox
+  virtualisation.virtualbox.host.enable = true;
+  users.extraGroups.vboxusers.members = [ "abyssus1719" ];
 
   # OpenRazer
   hardware.openrazer.enable = true;

@@ -1,8 +1,8 @@
-{ pkgs, ... }:
+
+{ pkgs, inputs, ... }:
 
 {
   imports = [
-
     # desktop
     ./modules/desktop/hyprland.nix
     ./modules/desktop/noctalia.nix
@@ -17,6 +17,8 @@
     ./modules/programs/esp32.nix
     ./modules/programs/discord.nix
     ./modules/programs/onlyoffice.nix
+    ./modules/programs/luciole.nix
+    ./modules/programs/neovim
 
     # shell
     ./modules/shell/starship.nix
@@ -30,4 +32,15 @@
   home.homeDirectory = "/home/abyssus1719";
 
   home.stateVersion = "25.11";
+
+  gtk = {
+    enable = true;
+
+    iconTheme = {
+      name = "Papirus-Dark";
+      package = pkgs.papirus-icon-theme.override {
+        color = "green";
+      };
+    };
+  };
 }

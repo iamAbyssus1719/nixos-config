@@ -3,9 +3,12 @@ import QtQuick.Layouts
 import Quickshell
 import Quickshell.Io
 
-Section {
+Card {
     id: root
-    title: "GitHub · " + Theme.githubUser
+    title: "GitHub"
+    glyph: "git"
+    tint: Theme.purple
+    pill: Theme.githubUser
     visible: Theme.githubUser !== ""
 
     property var cells: []      // niveles 0..4, últimas 16 semanas
@@ -16,7 +19,7 @@ Section {
     function levelColor(l) {
         if (l <= 0) return Theme.barBg;
         const a = [0.35, 0.55, 0.8, 1.0][Math.min(l, 4) - 1];
-        return Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, a);
+        return Qt.rgba(Theme.purple.r, Theme.purple.g, Theme.purple.b, a);
     }
 
     Process {
@@ -48,7 +51,7 @@ Section {
     }
     Timer {
         interval: 30 * 60 * 1000
-        running: Theme.githubUser !== ""
+        running: root.visible
         repeat: true
         triggeredOnStart: true
         onTriggered: { contrib.running = true; user.running = true; }
@@ -56,41 +59,52 @@ Section {
 
     RowLayout {
         Layout.fillWidth: true
-        spacing: 18 * Theme.u
+        spacing: 12 * Theme.u
 
         Grid {
             rows: 7
             flow: Grid.TopToBottom
-            spacing: 3 * Theme.u
+            spacing: 2.7 * Theme.u
             Repeater {
                 model: root.cells
                 delegate: Rectangle {
                     required property var modelData
-                    width: 10 * Theme.u
-                    height: 10 * Theme.u
-                    radius: 2 * Theme.u
+                    width: 10.5 * Theme.u
+                    height: 10.5 * Theme.u
+                    radius: 3.5 * Theme.u
                     color: root.levelColor(modelData)
                 }
             }
         }
+        Item { Layout.fillWidth: true }
         ColumnLayout {
-            Layout.fillWidth: true
-            spacing: 2 * Theme.u
+            spacing: 1 * Theme.u
             Text {
+                Layout.alignment: Qt.AlignRight
                 text: root.total
-                color: Theme.accent
+                color: Theme.purple
                 renderType: Text.NativeRendering; font.family: Theme.fontDisplay
-                font.pixelSize: Theme.px(26)
+                font.pixelSize: Theme.px(32)
                 font.weight: Font.Black
             }
             Text {
+                Layout.alignment: Qt.AlignRight
                 text: "contrib. / año"
-                color: Theme.textDim; renderType: Text.NativeRendering; font.family: Theme.fontUi; font.pixelSize: Theme.px(10)
+                color: Theme.textDim; renderType: Text.NativeRendering; font.family: Theme.fontUi
+                font.pixelSize: Theme.px(10); font.weight: Font.DemiBold
             }
             Text {
+                Layout.alignment: Qt.AlignRight
                 Layout.topMargin: 6 * Theme.u
-                text: root.repos + " repos · " + root.followers + " seguidores"
-                color: Theme.text; renderType: Text.NativeRendering; font.family: Theme.fontUi; font.pixelSize: Theme.px(11)
+                text: root.repos + " repos"
+                color: Theme.text; renderType: Text.NativeRendering; font.family: Theme.fontUi
+                font.pixelSize: Theme.px(11); font.weight: Font.Bold
+            }
+            Text {
+                Layout.alignment: Qt.AlignRight
+                text: root.followers + " seguidores"
+                color: Theme.text; renderType: Text.NativeRendering; font.family: Theme.fontUi
+                font.pixelSize: Theme.px(11); font.weight: Font.Bold
             }
         }
     }

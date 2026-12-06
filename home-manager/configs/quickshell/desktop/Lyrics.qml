@@ -166,7 +166,7 @@ ColumnLayout {
     Item {
         id: view
         Layout.fillWidth: true
-        Layout.preferredHeight: 160 * Theme.u
+        Layout.preferredHeight: 124 * Theme.u
         clip: true
 
         Column {
@@ -198,7 +198,7 @@ ColumnLayout {
                     renderType: Text.QtRendering
                     font.family: Theme.fontUi
                     font.pixelSize: Theme.px(18)
-                    font.weight: Font.DemiBold
+                    font.weight: Font.ExtraBold
                     transformOrigin: Item.Left
 
 

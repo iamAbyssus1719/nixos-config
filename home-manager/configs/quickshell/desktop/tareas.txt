@@ -1,0 +1,8 @@
+# Tareas (una por línea). [ ] pendiente, [x] hecha, texto suelto = pendiente.
+[x] Personalizar NixOS
+[x] Subir dotfiles a GitHub
+[x] Pasar enrutamiento
+[x] Instalar RHEL
+[ ] Sumergirse en su propia miseria
+[ ] Solucionar la hambruna mundial sin decírselo a nadie
+[ ] Luchar con el odio que se tiene

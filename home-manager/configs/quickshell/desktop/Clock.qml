@@ -2,31 +2,30 @@ import QtQuick
 import QtQuick.Layouts
 import Quickshell
 
+// Fecha + hora gruesa (Nunito Black), sin tarjeta, como la pantalla de bloqueo de One UI.
 ColumnLayout {
     id: root
-    spacing: 0
+    spacing: -6 * Theme.u
 
     SystemClock { id: clock; precision: SystemClock.Seconds }
 
-    readonly property string dateText: {
-        const s = Qt.locale("es_MX").toString(clock.date, "dddd d 'de' MMMM");
-        return s.charAt(0).toUpperCase() + s.slice(1);
-    }
+    readonly property string dateText: Qt.locale("es_MX").toString(clock.date, "dddd d 'de' MMMM").toUpperCase()
 
     Text {
-        Layout.alignment: Qt.AlignHCenter
+        Layout.alignment: Qt.AlignLeft
         text: root.dateText
-        color: Theme.accent
+        color: Theme.textDim
         renderType: Text.NativeRendering; font.family: Theme.fontUi
-        font.pixelSize: Theme.px(19)
-        font.weight: Font.DemiBold
+        font.pixelSize: Theme.px(18)
+        font.weight: Font.ExtraBold
+        font.letterSpacing: 2 * Theme.u
     }
     Text {
-        Layout.alignment: Qt.AlignHCenter
+        Layout.alignment: Qt.AlignLeft
         text: Qt.formatDateTime(clock.date, "HH:mm")
         color: Theme.accent
         renderType: Text.NativeRendering; font.family: Theme.fontDisplay
-        font.pixelSize: Theme.px(56)
+        font.pixelSize: Theme.px(150)
         font.weight: Font.Black
     }
 }

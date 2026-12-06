@@ -6,36 +6,39 @@ RowLayout {
     property string label: ""
     property real value: 0
     property string valueText: ""
+    property color barColor: Theme.green
 
     Layout.fillWidth: true
     spacing: 12 * Theme.u
 
     Text {
-        Layout.preferredWidth: 44 * Theme.u
+        Layout.preferredWidth: 52 * Theme.u
         text: root.label
         color: Theme.textDim
         renderType: Text.NativeRendering; font.family: Theme.fontUi
-        font.pixelSize: Theme.px(11)
+        font.pixelSize: Theme.px(12)
+        font.weight: Font.Bold
     }
     Rectangle {
         Layout.fillWidth: true
-        Layout.preferredHeight: 3 * Theme.u
-        radius: 2
+        Layout.preferredHeight: 8 * Theme.u
+        radius: height / 2
         color: Theme.barBg
         Rectangle {
-            width: parent.width * Math.max(0, Math.min(1, root.value))
+            width: Math.max(parent.height, parent.width * Math.max(0, Math.min(1, root.value)))
             height: parent.height
-            radius: parent.radius
-            color: Theme.text
+            radius: height / 2
+            color: root.barColor
             Behavior on width { NumberAnimation { duration: 400; easing.type: Easing.OutCubic } }
         }
     }
     Text {
-        Layout.preferredWidth: 84 * Theme.u
+        Layout.preferredWidth: 96 * Theme.u
         horizontalAlignment: Text.AlignRight
         text: root.valueText
-        color: Theme.textDim
+        color: Theme.text
         renderType: Text.NativeRendering; font.family: Theme.fontUi
-        font.pixelSize: Theme.px(11)
+        font.pixelSize: Theme.px(12)
+        font.weight: Font.Bold
     }
 }

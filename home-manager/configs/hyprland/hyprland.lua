@@ -173,7 +173,7 @@ hl.device({
 hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd("wezterm"))
 hl.bind(mainMod .. " + Q",      hl.dsp.window.close())
 hl.bind(mainMod .. " + M",      hl.dsp.exit())
-hl.bind(mainMod .. " + E",      hl.dsp.exec_cmd("nautilus"))
+hl.bind(mainMod .. " + E",      hl.dsp.exec_cmd("luciole"))
 hl.bind(mainMod .. " + V",      hl.dsp.exec_cmd("bash /home/abyssus1719/.config/hypr/scripts/Flotantes.sh"))
 hl.bind(mainMod .. " + R",      hl.dsp.exec_cmd("quickshell -c Menu ipc call launcher toggle"))
 hl.bind(mainMod .. " + O",      hl.dsp.exec_cmd("bash /home/abyssus1719/.config/hypr/scripts/Opacidad.sh"))
