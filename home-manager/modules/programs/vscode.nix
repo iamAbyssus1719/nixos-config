@@ -34,7 +34,8 @@ in
         bradlc.vscode-tailwindcss
         dbaeumer.vscode-eslint
         mhutchie.git-graph
-      ];
+       
+       ];
     })
   ];
 }

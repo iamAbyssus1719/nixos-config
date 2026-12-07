@@ -33,6 +33,9 @@
 
   home.stateVersion = "25.11";
 
+  home.packages = [ pkgs.nerd-fonts.jetbrains-mono ];
+  fonts.fontconfig.enable = true;
+
   gtk = {
     enable = true;
 
