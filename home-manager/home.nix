@@ -18,7 +18,6 @@
     ./modules/programs/discord.nix
     ./modules/programs/onlyoffice.nix
     ./modules/programs/luciole.nix
-    ./modules/programs/neovim
 
     # shell
     ./modules/shell/starship.nix

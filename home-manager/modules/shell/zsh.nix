@@ -11,7 +11,7 @@
 
     shellAliases = {
       ll = "ls -lah";
-      update = "sudo nixos-rebuild switch";
+      update = "sudo nix flake update";
       rebuild = "sudo nixos-rebuild switch --flake /etc/nixos#nixos";
       test-build = "nix --extra-experimental-features 'nix-command flakes' flake check /etc/nixos";
       sn = "sudoedit";

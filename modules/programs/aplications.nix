@@ -14,6 +14,8 @@
     cava
     inter
     papirus-folders
+    wf-recorder
+    libnotify
   ];
 
   programs.nix-ld = {
