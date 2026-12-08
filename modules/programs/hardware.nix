@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ pkgs, ... }:
 
 {
   users.users.abyssus1719.extraGroups = [ "openrazer" ];

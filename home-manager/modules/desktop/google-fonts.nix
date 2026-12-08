@@ -8,8 +8,8 @@
       fonts = [
         "ShipporiMincho"
         "ShipporiMinchoB1"
-	"Nunito"
-	"Inter"
+	      "Nunito"
+	      "Inter"
       ];
     })
   ];

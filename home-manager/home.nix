@@ -10,14 +10,11 @@
     ./modules/desktop/google-fonts.nix
 
     # programs
-    ./modules/programs/fastfetch.nix
+    ./modules/programs/programs.nix
     ./modules/programs/vscode.nix
-    ./modules/programs/vscode-settings.nix
-    ./modules/programs/laravel.nix
-    ./modules/programs/esp32.nix
-    ./modules/programs/discord.nix
-    ./modules/programs/onlyoffice.nix
-    ./modules/programs/luciole.nix
+    ./modules/programs/config-Programs/fastfetch.nix
+    ./modules/programs/config-Programs/vscode-settings.nix
+    ./modules/programs/config-Programs/luciole.nix
 
     # shell
     ./modules/shell/starship.nix

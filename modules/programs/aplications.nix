@@ -1,6 +1,8 @@
 { pkgs, ... }:
 
 {
+  nixpkgs.config.allowUnfree = true;
+
   environment.systemPackages = with pkgs; [
     firefox
     loupe
@@ -14,12 +16,12 @@
     cava
     inter
     papirus-folders
-    wf-recorder
-    libnotify
+    osu-lazer-bin
   ];
 
   programs.nix-ld = {
     enable = true;
+
     libraries = with pkgs; [
       stdenv.cc.cc.lib
       zlib

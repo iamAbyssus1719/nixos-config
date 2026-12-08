@@ -6,29 +6,26 @@
     ./hardware-configuration.nix
 
     # System
-    ../../modules/system/audio.nix
+   ../../modules/system/audio.nix
     ../../modules/system/bluetooth.nix
 
-    # Desktop
-    ../../modules/desktop/hyprland.nix
-    ../../modules/desktop/noctalia.nix
-    ../../modules/desktop/sddm/sddm.nix
+   # Desktop
+   ../../modules/desktop/hyprland.nix
+   ../../modules/desktop/noctalia.nix
+   ../../modules/desktop/sddm/sddm.nix
 
-    # Services
-    ../../modules/services/server.nix
-    ../../modules/services/postgresql.nix
+   # Services
+   ../../modules/services/server.nix
+   ../../modules/services/postgresql.nix
+   ../../modules/services/services.nix
 
-    # Programs
-    ../../modules/programs/development.nix
-    ../../modules/programs/terminal.nix
-    ../../modules/programs/aplications.nix
-    ../../modules/programs/customization.nix
-    ../../modules/programs/utilities.nix
-    ../../modules/programs/osu-lazer.nix
-    ../../modules/programs/obs.nix
-    ../../modules/programs/nautilus.nix
-    ../../modules/programs/razer.nix
-  ]; 
+   # Programs
+   ../../modules/programs/development.nix
+   ../../modules/programs/aplications.nix
+   ../../modules/programs/customization.nix
+   ../../modules/programs/utilities.nix
+   ../../modules/programs/hardware.nix
+  ];
 
   # Bootloader
   boot.loader.systemd-boot.enable = true;

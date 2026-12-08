@@ -18,10 +18,6 @@
     };
 
     initContent = ''
-      export EDITOR="${pkgs.neovim}/bin/nvim"
-      export VISUAL="${pkgs.neovim}/bin/nvim"
-      export SUDO_EDITOR="${pkgs.neovim}/bin/nvim"
-
       fastfetch
     '';
 
@@ -37,4 +33,3 @@
     };
   };
 }
-
